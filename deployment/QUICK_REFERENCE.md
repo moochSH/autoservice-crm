@@ -8,9 +8,9 @@ apt update && apt upgrade -y
 git clone https://github.com/YOUR_USERNAME/auto-service-crm.git
 cd auto-service-crm
 
-# 2. Установка
-sudo ./deployment/install.sh                    # Базовая
-sudo DOMAIN=yourdomain.com ./deployment/install.sh  # С доменом
+# 2. Установка (автоматически получает root права)
+./deployment/install.sh                    # Базовая
+DOMAIN=yourdomain.com ./deployment/install.sh  # С доменом
 
 # 3. Проверка
 autoservice-crm-ctl status

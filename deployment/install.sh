@@ -30,15 +30,21 @@ info() {
     echo -e "${BLUE}[INFO] $1${NC}"
 }
 
-# Проверка прав администратора
-check_root() {
-    if [[ $EUID -eq 0 ]]; then
-        error "Этот скрипт не должен запускаться от имени root. Используйте пользователя с sudo правами."
+# Автоматическое получение root прав
+ensure_root() {
+    if [[ $EUID -ne 0 ]]; then
+        info "Скрипт требует root права. Перезапускаем с sudo..."
+        
+        # Проверим, есть ли sudo у пользователя
+        if ! command -v sudo >/dev/null 2>&1; then
+            error "sudo не установлен. Установите sudo или запустите скрипт от root."
+        fi
+        
+        # Перезапуск скрипта с sudo, передавая все аргументы
+        exec sudo -E bash "$0" "$@"
     fi
     
-    if ! sudo -n true 2>/dev/null; then
-        error "Пользователь должен иметь sudo права без пароля или введите sudo пароль."
-    fi
+    log "✅ Скрипт запущен с root правами"
 }
 
 # Определение операционной системы
@@ -495,7 +501,7 @@ final_check() {
 main() {
     log "🚀 Начало установки AutoService CRM на VPS"
     
-    check_root
+    ensure_root
     detect_os
     setup_variables
     

@@ -55,14 +55,16 @@ cd auto-service-crm-main
 
 ```bash
 # Базовая установка (домен: localhost)
-sudo ./deployment/install.sh
+./deployment/install.sh
 
 # Установка с указанием домена
-sudo DOMAIN=yourdomain.com ./deployment/install.sh
+DOMAIN=yourdomain.com ./deployment/install.sh
 
 # Установка с настройкой портов
-sudo DOMAIN=yourdomain.com PORT=5000 CLIENT_PORT=3000 ./deployment/install.sh
+DOMAIN=yourdomain.com PORT=5000 CLIENT_PORT=3000 ./deployment/install.sh
 ```
+
+**⚡ Автоматические root права:** Скрипт автоматически запросит sudo права при необходимости.
 
 **Переменные окружения:**
 - `DOMAIN` - ваш домен (по умолчанию: localhost)

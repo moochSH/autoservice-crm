@@ -101,14 +101,16 @@ cd auto-service-crm
 **Базовая установка (без домена):**
 ```bash
 chmod +x deployment/install.sh
-sudo ./deployment/install.sh
+./deployment/install.sh
 ```
 
 **Установка с вашим доменом:**
 ```bash
 # Замените yourdomain.com на ваш реальный домен
-sudo DOMAIN=yourdomain.com ./deployment/install.sh
+DOMAIN=yourdomain.com ./deployment/install.sh
 ```
+
+**⚡ Важно:** Скрипт автоматически получит root права через sudo при необходимости. Просто введите ваш пароль когда попросят.
 
 **⚠️ ВАЖНО:** 
 - Перед установкой с доменом убедитесь, что домен направлен на IP вашего сервера
