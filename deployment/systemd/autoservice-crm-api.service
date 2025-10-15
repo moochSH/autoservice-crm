@@ -1,0 +1,51 @@
+[Unit]
+Description=AutoService CRM API Server
+Documentation=https://github.com/yourusername/auto-service-crm
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=autoservice
+Group=autoservice
+WorkingDirectory=/opt/autoservice-crm
+
+# Основная команда запуска
+ExecStart=/usr/bin/node server/index.js
+
+# Автоматический перезапуск
+Restart=always
+RestartSec=10
+
+# Максимальное время ожидания запуска
+TimeoutStartSec=60
+
+# Переменные окружения
+Environment=NODE_ENV=production
+Environment=PORT=5000
+EnvironmentFile=-/opt/autoservice-crm/.env
+
+# Лимиты ресурсов
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# Безопасность
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/autoservice-crm/data
+ReadWritePaths=/opt/autoservice-crm/logs
+
+# Логирование
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=autoservice-crm-api
+
+# Мониторинг
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
